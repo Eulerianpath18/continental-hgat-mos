@@ -4,6 +4,8 @@
 
 A research implementation integrating surface weather observations, Global Forecast System (GFS) atmospheric fields and GOES satellite imagery to correct High-Resolution Rapid Refresh (HRRR) forecasts. The architecture combines modality-specific MLP/CNN encoders, pressure-coordinate atmospheric trajectories, stochastic transport features, multiscale graph cross-attention and experimental temporal attention.
 
+The technical report is located in /docs.
+
 **Research status:** v4 and v5.1 completed; v5.2 training in progress; v5.3 implemented and locally tested. Results snapshot: 2026-12-09. The independent 2025 test partition has not been evaluated.
 
 ![Architecture of the multiscale and experimental temporal model](docs/figures/architecture.svg)
