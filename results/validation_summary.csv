@@ -1,0 +1,11 @@
+model,best_epoch,validation_rmse_c,status
+Raw HRRR,0,2.1479506700732043,reference
+Linear MOS,,2.0375825912412364,completed
+MLP,24,1.8443047876808332,completed
+CPU MLP control,24,1.8449706163467903,completed
+Residual MLP,24,1.8015301904982162,completed
+Geographical GAT,12,1.769236251351617,frozen
+v4 (12-epoch budget),11,1.7518416813832298,completed
+v4 (24-epoch budget),22,1.718751112335541,completed
+v5.1 residual GAT,12,1.7243778191370023,completed
+v5.2 multiscale GAT,4,1.7649959936553632,in progress

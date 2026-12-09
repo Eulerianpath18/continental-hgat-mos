@@ -1,0 +1,1 @@
+Local release checks: v5.2 and v5.3 offline demos passed (smoke test, multiscale tests, temporal tests for v5.3, synthetic training and checkpoint resume). No independent real-data benchmark was rerun for this release.

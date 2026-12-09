@@ -1,0 +1,17 @@
+V2 LOCAL OFFLINE TESTS (2026-11-25)
+PASS: eight unittest tests: three pipeline tests (QC/time alignment, geometry, mocked snapshot assembly and model backward), five transport tests (analytic constant/time-dependent wind, terrain/missingness/domain masking, spatially varying wind analytic solution, mocked previous-cycle GFS adapter, edge distances/modes/subsampling/prior).
+PASS: smoke_test.py using RK4 mode, masks, normalized attention, chunk equivalence, target/lead ordering, geodesic geometry and backpropagation; synthetic MSE 2.48125 -> 0.29537 in ten updates (not forecast skill).
+PASS: synthetic dataset generation, one-epoch training, resumption to second epoch, held-out synthetic evaluation, attention and radius diagnostics (including pressure-level upstream distances).
+PASS: Python compilation and shell syntax checks.
+Full-size synthetic CPU RK4 solver: 1.778 seconds, (4, 500, 3, 2), valid=1.000; excludes archive access.
+NOT RUN: live NOAA requests, real GRIB inventory and coverage, ARC Slurm execution, GPU throughput, actual publication latency, 30-day schedule, or meteorological forecast skill. Previous v1 offline tests are not substitutes for these. The ZIP is ready for ARC preflight only.
+
+V3 LOCAL OFFLINE TESTS (2026-11-25)
+PASS: 12 unittest tests including 3-D constant omega/wind analytical solution, stochastic reproducibility, terrain masking, mocked enhanced previous-cycle acquisition, dispersion model gradients, subsampling and portable export/prediction equivalence. Original 8 tests retained.
+PASS: synthetic network smoke test with reliability gates; MSE 2.35426 -> 0.24379 over ten updates (not forecast skill).
+Full-dimensional synthetic CPU transport timing: fixed-pressure RK4 1.455 s; 3-D deterministic plus four stochastic members 6.091 s, 500 targets x 4 leads x 3 terminal pressures. Synthetic uniform field, not real archive or GPU; timings exclude retrieval.
+PASS: two-epoch synthetic training/resume, validation/test case export, CPU case-analysis script and portable model export. See local verification limitations below.
+PASS: Python compilation and shell syntax checks. No live NOAA/ARC/GPU execution or real forecast skill verified. The 15% GPU overhead gate must be measured on ARC. The expanded GFS inventory increases bytes; the month-long budget remains conditional. Live inference data retrieval and GUI remain future tasks.
+PASS: final bundle CLI prediction and attention/radius diagnostics.
+
+v4 home/scratch revision (2026-11-25): locally ran all 14 unittest tests successfully, including checksum corruption detection, hardlink reuse, conflict rejection, and end-to-end prepared dataset/sidecar loading. Synthetic smoke test passed (CPU, MSE 2.35426 -> 0.24379 after 10 updates). Python compile and bash syntax checks passed. Live NOAA retrieval, ARC filesystem semantics, package installation and GPU throughput are still unverified. Existing scientific design unchanged.

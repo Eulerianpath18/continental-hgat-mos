@@ -1,0 +1,55 @@
+start: '2021-01-01'
+end: '2026-01-01' # exclusive initialization cutoff
+validation_start: '2024-01-01'
+test_start: '2025-01-01'
+cycles: [0, 6, 12, 18]
+leads: [6, 12, 24, 48]
+num_targets: 500
+num_sources: 5000
+candidate_pool: 7500
+min_source_train_coverage: 0.45
+min_target_train_coverage: 0.75
+min_snapshot_source_fraction: 0.50
+min_snapshot_label_fraction: 0.50
+min_snapshot_goes_fraction: 0.25
+min_partition_cycle_fraction: 0.95
+min_partition_label_fraction: 0.70
+# No observations after model initialization; 1h lag for reporting.
+station_lag_hours: 1
+station_max_age_minutes: 90
+label_tolerance_minutes: 35
+# Decision time relative to HRRR initialization; not a verified archive publication timestamp.
+# A 6h lead then corresponds to 3h after the assumed decision time.
+decision_delay_hours: 3
+station_format: parquet # PSV fallback on 404/schema failure
+station_qc_codes: ['0','1','4','5']
+station_allow_blank_qc: false
+gfs_shape: [100, 100]
+gfs_bounds: [10, 80, -170, -30] # south,north,west,east
+mosaic_shape: [1500, 2000]
+mosaic_spacing_km: 4
+mosaic_center: [45, -100]
+bands: [8, 10, 13]
+patch_size: 32
+# Separate previous-cycle GFS wind forecasts; compute and retain only origins.
+transport:
+  enhanced: true
+  members: 4
+  diffusivity_m2_s: 20000.0 # heuristic horizontal dispersion, not calibrated
+  seed: 42
+  grid_spacing_deg: 1.0
+  forecast_step_hours: 3
+  step_minutes: 30
+  products: ['pgrb2.1p00', 'pgrb2.0p25']
+  min_field_fraction: 0.80
+  min_target_lead_fraction: 0.85 # at least one valid level for 85% of target/lead pairs
+seed: 42
+model:
+  transport_mode: dispersion
+  transport_prior_strength: 0.0
+  embedding: 64
+  heads: 4
+  query_chunk: 16
+  patch_chunk: 128
+  checkpoint_chunks: true
+  dropout: 0.1

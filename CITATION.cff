@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research code, cite the repository and exact commit."
+title: "Continental HGAT for Weather Forecast Post-Processing"
+type: software
+version: "0.5.3-dev"
+date-released: 2026-12-09
+authors:
+  - name: "Continental HGAT project contributors"

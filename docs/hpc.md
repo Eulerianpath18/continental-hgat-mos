@@ -1,0 +1,9 @@
+# HPC notes
+
+Production training has used the University of Calgary ARC cluster via Slurm, with checkpointed GPU jobs. The archived `slurm/` scripts and versioned `*.sbatch` files are reference implementations from the development archives. Site module names, partition policies, scratch conventions and the live station acquisition scripts may differ; **do not run the legacy launchers unmodified on a new cluster**. In particular the archived scratch policy differs from the later live ARC job-specific scratch adaptation. The current live job chain is not modified by this release.
+
+The direct `train.py` commands in the root README are the portable path for compatible prepared data. Install a CUDA-enabled PyTorch wheel matching your driver. Request enough host RAM (64 GiB was used for multiscale training) and test with a short real-data benchmark first. Use a fresh run directory per architecture. The example v5.2 and v5.3 job scripts default to a 24 h allocation and 19 h checkpoint cutoff; dependent continuation segments should resume from the same run only. If reducing wall time, reduce the internal cutoff first. Keep data and checkpoints persistent; scratch is for temporary files. Check scheduler-specific documentation.
+
+The 30-step A100 paired benchmark reported 2.701 s/batch for v5.1 and 3.643 s/batch for v5.2 (+34.89%), with peak allocated CUDA memory ~0.261 GB for both. This metric excludes reserved memory and is not a full host/GPU memory profile. Later sustained v5.2 training on L40 reported ~0.347 batches/s; it is not a controlled hardware comparison. v5.3 production benchmark and skill evaluation are pending as of this release.
+
+Run the offline demos before cluster submission. Inspect version-level README files for script contracts; they are archived development notes, and historical statements about evaluation status may be superseded by the root README.
